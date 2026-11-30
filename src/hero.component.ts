@@ -27,8 +27,8 @@ import { Logo } from './logo.component';
             Estudio de pestañas profesional
           </p>
 
-          <h1 class="font-display text-3xl sm:text-4xl leading-snug text-pine-600 mb-6 italic text-terracota-300">
-            "Faltan {{ daysLeft() }} d&iacute;a{{ daysLeft() !== 1 ? 's' : '' }} para Navidad &mdash; reg&aacute;late una mirada hermosa"
+          <h1 class="font-display text-3xl sm:text-4xl leading-snug text-terracota-300 mb-6 font-bold">
+            "Faltan {{ daysLeft() }} d&iacute;a{{ daysLeft() !== 1 ? 's' : '' }} para Navidad, reg&aacute;late una mirada hermosa"
           </h1>
           <p class="text-lg sm:text-xl text-coffee-300 leading-relaxed mb-8 max-w-xl">
             Extensiones de pestañas, lash lifting y laminado de ceja con

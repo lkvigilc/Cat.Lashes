@@ -1,9 +1,7 @@
 import { Component, Input } from '@angular/core';
-import { IconWreath } from './holiday.component';
 
 @Component({
   selector: 'app-logo',
-  imports: [IconWreath],
   template: `
     <span class="relative inline-block">
       <img
@@ -13,7 +11,18 @@ import { IconWreath } from './holiday.component';
         [attr.height]="size"
         class="inline-block rounded-full object-cover"
       />
-      <app-icon-wreath class="absolute -bottom-1 -right-2 w-[70%] h-[70%] drop-shadow-md" aria-hidden="true" />
+      <svg viewBox="0 0 48 48" [attr.width]="size" [attr.height]="size" class="absolute inset-0" aria-hidden="true">
+        <!-- gorro: cubierta -->
+        <path d="M10 22 C10 12, 38 12, 38 22 L36 24 C30 19, 18 19, 12 24 Z"
+              fill="var(--color-terracota-300)" stroke="var(--color-terracota-400)" stroke-width="1" />
+        <!-- gorro: punta caída -->
+        <path d="M36 16 C42 14, 44 20, 40 22 L36 19 Z" fill="var(--color-terracota-300)" />
+        <!-- pompón -->
+        <circle cx="41" cy="22.5" r="3.2" fill="var(--color-cream-50)" stroke="var(--color-coffee-200)" stroke-width="0.6" />
+        <!-- banda -->
+        <rect x="9.5" y="21" width="29" height="4.5" rx="2.2" fill="var(--color-cream-50)"
+              stroke="var(--color-coffee-200)" stroke-width="0.6" />
+      </svg>
     </span>
   `,
 })
