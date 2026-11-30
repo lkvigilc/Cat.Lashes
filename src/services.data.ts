@@ -13,7 +13,7 @@ export const extensionServices: ServiceItem[] = [
   { name: 'Efecto rimel', price: 550, touchUp: 380, image: 'assets/efecto_rimel.jpeg' },
   { name: 'Efecto mojado', price: 580, touchUp: 400, image: 'assets/efecto_mojado.jpeg' },
   { name: 'Efecto medusa', price: 680, touchUp: 500, image: 'assets/efecto_medusa.jpeg' },
-  { name: 'Efecto aura', price: 550, touchUp: 380 },
+  { name: 'Efecto aura', price: 550, touchUp: 380, image: 'assets/efecto_aura.jpeg' },
   { name: 'Volumen artesanal', price: 700, touchUp: 550, image: 'assets/volumen_artesanal_2.jpeg' },
   { name: 'Hawaianas', price: 500, touchUp: 350, image: 'assets/hawain.jpeg' },
   { name: 'Wispy', price: 580, touchUp: 400, image: 'assets/wispy.jpeg' },
