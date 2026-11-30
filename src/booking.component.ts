@@ -23,6 +23,7 @@ interface DayCell {
   inMonth: boolean;
   isToday: boolean;
   isPast: boolean;
+  isClosed: boolean;
 }
 
 @Component({
@@ -113,14 +114,16 @@ interface DayCell {
                   @for (cell of calendar(); track $index) {
                     <button
                       (click)="selectDate(cell)"
-                      [disabled]="!cell.inMonth || cell.isPast"
+                      [disabled]="!cell.inMonth || cell.isPast || isClosedDay(cell.date)"
                       class="aspect-square rounded-full text-sm font-medium transition-all relative
                              disabled:opacity-20 disabled:cursor-not-allowed"
                       [class]="isSelectedDate(cell.date)
                         ? 'bg-terracota-300 text-white shadow-md scale-105'
-                        : cell.isToday
-                          ? 'border-2 border-terracota-200 text-coffee-500 hover:bg-cream-200'
-                          : 'text-coffee-400 hover:bg-cream-200'"
+                        : cell.isClosed
+                          ? 'text-terracota-300/50 line-through cursor-not-allowed'
+                          : cell.isToday
+                            ? 'border-2 border-terracota-200 text-coffee-500 hover:bg-cream-200'
+                            : 'text-coffee-400 hover:bg-cream-200'"
                     >
                       {{ cell.day }}
                       @if (isSelectedDate(cell.date) && cell.inMonth && !cell.isPast) {
@@ -161,6 +164,7 @@ interface DayCell {
                     </div>
                     <p class="text-xs text-coffee-200 mt-3">
                       Cada cita tiene una duraci&oacute;n de 2 horas.
+                      <span class="block mt-1">Cerrado: 12, 13, 24, 25 y 31 de diciembre y 1 de enero.</span>
                     </p>
                   }
                 </div>
@@ -221,7 +225,8 @@ interface DayCell {
               <form (ngSubmit)="submitBooking()" class="space-y-3">
                 <input
                   type="text"
-                  [(ngModel)]="formName"
+                  [ngModel]="formName()"
+                  (ngModelChange)="formName.set($event)"
                   name="name"
                   placeholder="Nombre completo"
                   required
@@ -230,7 +235,8 @@ interface DayCell {
                 />
                 <input
                   type="tel"
-                  [(ngModel)]="formPhone"
+                  [ngModel]="formPhone()"
+                  (ngModelChange)="formPhone.set($event)"
                   name="phone"
                   placeholder="Tel&eacute;fono"
                   required
@@ -239,7 +245,8 @@ interface DayCell {
                 />
                 <input
                   type="email"
-                  [(ngModel)]="formEmail"
+                  [ngModel]="formEmail()"
+                  (ngModelChange)="formEmail.set($event)"
                   name="email"
                   placeholder="Correo (opcional)"
                   class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 text-coffee-500
@@ -299,9 +306,9 @@ export class Booking {
   confirmed = signal(false);
   errorMsg = signal<string | null>(null);
 
-  formName = '';
-  formPhone = '';
-  formEmail = '';
+  formName = signal('');
+  formPhone = signal('');
+  formEmail = signal('');
 
   timeSlots = timeSlots;
   months = months;
@@ -333,6 +340,7 @@ export class Booking {
         inMonth: false,
         isToday: this.toDateStr(date) === todayStr,
         isPast: date < this.today && this.toDateStr(date) !== todayStr,
+        isClosed: this.isClosedDay(date),
       });
     }
 
@@ -345,6 +353,7 @@ export class Booking {
         inMonth: true,
         isToday: dateStr === todayStr,
         isPast: dateStr < todayStr,
+        isClosed: this.isClosedDay(date),
       });
     }
 
@@ -357,6 +366,7 @@ export class Booking {
         inMonth: false,
         isToday: this.toDateStr(date) === todayStr,
         isPast: date < this.today,
+        isClosed: this.isClosedDay(date),
       });
     }
 
@@ -368,8 +378,8 @@ export class Booking {
       !!this.selectedDate() &&
       !!this.selectedTime() &&
       !!this.selectedService() &&
-      this.formName.trim().length > 0 &&
-      this.formPhone.trim().length > 0
+      this.formName().trim().length > 0 &&
+      this.formPhone().trim().length > 0
   );
 
   isPrevMonthDisabled = computed(() => {
@@ -388,6 +398,14 @@ export class Booking {
         this.takenSlots.set([]);
       }
     });
+  }
+
+  isClosedDay(date: Date): boolean {
+    const m = date.getMonth();
+    const d = date.getDate();
+    if (m === 11 && [12, 13, 24, 25, 31].includes(d)) return true;
+    if (m === 0 && d === 1) return true;
+    return false;
   }
 
   toDateStr(d: Date): string {
@@ -427,7 +445,7 @@ export class Booking {
   }
 
   selectDate(cell: DayCell) {
-    if (!cell.inMonth || cell.isPast) return;
+    if (!cell.inMonth || cell.isPast || this.isClosedDay(cell.date)) return;
     this.selectedDate.set(cell.date);
     this.selectedTime.set(null);
     this.errorMsg.set(null);
@@ -491,9 +509,9 @@ export class Booking {
     }
 
     const appointment: Appointment = {
-      name: this.formName.trim(),
-      phone: this.formPhone.trim(),
-      email: this.formEmail.trim() || null,
+      name: this.formName().trim(),
+      phone: this.formPhone().trim(),
+      email: this.formEmail().trim() || null,
       service: service.name,
       service_type: this.getServiceType(service.name),
       price: service.price,
@@ -554,9 +572,9 @@ export class Booking {
     this.selectedDate.set(null);
     this.selectedTime.set(null);
     this.selectedServiceName.set('');
-    this.formName = '';
-    this.formPhone = '';
-    this.formEmail = '';
+    this.formName.set('');
+    this.formPhone.set('');
+    this.formEmail.set('');
     this.errorMsg.set(null);
     this.takenSlots.set([]);
   }
