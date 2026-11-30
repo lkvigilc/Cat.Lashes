@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
 import { Logo } from './logo.component';
-import { ChristmasCountdown } from './holiday.extra';
 
 @Component({
   selector: 'app-hero',
-  imports: [Logo, ChristmasCountdown],
+  imports: [Logo],
   template: `
     <section id="inicio" class="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16">
       <div class="absolute inset-0">
@@ -40,14 +39,12 @@ import { ChristmasCountdown } from './holiday.extra';
             </span>
           </div>
 
-          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-tight text-coffee-500 mb-6">
-            Tu mirada,<br />
-            <span class="italic text-terracota-300">elevada</span>
+          <h1 class="font-display text-3xl sm:text-4xl leading-snug text-pine-600 mb-6">
+            Contador regresivo a Navidad:
+            <span class="block mt-2 italic text-terracota-300">
+              "Faltan {{ daysLeft() }} d&iacute;a{{ daysLeft() !== 1 ? 's' : '' }} para Navidad &mdash; reg&aacute;late una mirada hermosa"
+            </span>
           </h1>
-
-          <div class="mb-8 max-w-md">
-            <app-christmas-countdown [large]="true" />
-          </div>
           <p class="text-lg sm:text-xl text-coffee-300 leading-relaxed mb-8 max-w-xl">
             Extensiones de pestañas, lash lifting y laminado de ceja con
             técnicas especializadas y resultados que enamoran.
@@ -98,4 +95,12 @@ import { ChristmasCountdown } from './holiday.extra';
     </section>
   `,
 })
-export class Hero {}
+export class Hero {
+  daysLeft(): number {
+    const now = new Date();
+    const year = now.getFullYear();
+    const christmas = new Date(year, 11, 25, 23, 59, 59);
+    const target = now > christmas ? new Date(year + 1, 11, 25, 23, 59, 59) : christmas;
+    return Math.max(0, Math.ceil((target.getTime() - now.getTime()) / 86_400_000));
+  }
+}
