@@ -136,16 +136,28 @@ export class IconWreath {}
 @Component({
   selector: 'app-icon-sleigh',
   template: `
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M2 18c0 2 1.5 3.5 3.5 3.5h11c2 0 3.5-1.5 3.5-3.5" stroke="var(--color-coffee-400)"
-            stroke-width="1.8" fill="none" stroke-linecap="round" />
-      <path d="M4 18h13" stroke="var(--color-coffee-400)" stroke-width="1.8" stroke-linecap="round" />
-      <path d="M17 18V8l5-3v8c0 2.5-2 4-5 4z" fill="var(--color-terracota-300)" />
-      <path d="M17 10.5h4.6M17 13h4.4" stroke="var(--color-terracota-400)" stroke-width="1" />
-      <rect x="4" y="13.5" width="3" height="3" rx="0.5" fill="var(--color-pine-400)" />
-      <rect x="8" y="14.5" width="3" height="3" rx="0.5" fill="var(--color-terracota-300)" />
-      <rect x="12" y="13.5" width="3" height="3" rx="0.5" fill="var(--color-pine-400)" />
-      <path d="M5.5 13.5v-1.2M9.5 14.5v-1.2M13.5 13.5v-1.2" stroke="var(--color-cream-100)" stroke-width="0.9" />
+    <svg viewBox="0 0 48 32" fill="none" aria-hidden="true">
+      <!-- cuerpo curvo del trineo -->
+      <path d="M4 24 h20 v-8 c0-2 1.5-3.5 3.5-3.5 H40 c3 0 5.5 2.5 5.5 5.5 0 4-3 7-7 7 H8"
+            fill="var(--color-terracota-300)" stroke="var(--color-terracota-400)" stroke-width="1.2" />
+      <!-- espiral decorativa del frente -->
+      <path d="M40 24 c3 0 5-2 5-4.5" stroke="var(--color-terracota-400)" stroke-width="1.6" fill="none" stroke-linecap="round" />
+      <!-- borde dorado superior -->
+      <path d="M24 17 h19" stroke="#d4a017" stroke-width="1.4" stroke-linecap="round" />
+      <!-- regalos -->
+      <rect x="8" y="13" width="6" height="6" rx="0.6" fill="var(--color-pine-400)" />
+      <rect x="8" y="15.2" width="6" height="1.2" fill="#d4a017" />
+      <rect x="16" y="10" width="7" height="7.5" rx="0.6" fill="var(--color-terracota-400)" />
+      <rect x="16" y="12.6" width="7" height="1.3" fill="#d4a017" />
+      <rect x="18.6" y="10" width="1.6" height="7.5" fill="#d4a017" />
+      <!-- lazo del regalo grande -->
+      <circle cx="19.4" cy="9" r="1.4" fill="#d4a017" />
+      <!-- patín del trineo -->
+      <path d="M6 27 h34" stroke="var(--color-coffee-400)" stroke-width="2" stroke-linecap="round" />
+      <path d="M38 27 c2.5 0 4.5-1.5 4.5-3" stroke="var(--color-coffee-400)" stroke-width="2" fill="none" stroke-linecap="round" />
+      <rect x="10" y="23.5" width="2" height="3" fill="var(--color-coffee-400)" />
+      <rect x="22" y="23.5" width="2" height="3" fill="var(--color-coffee-400)" />
+      <rect x="32" y="23.5" width="2" height="3" fill="var(--color-coffee-400)" />
     </svg>
   `,
 })

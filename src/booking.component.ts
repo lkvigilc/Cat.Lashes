@@ -35,7 +35,7 @@ interface DayCell {
         <div class="text-center mb-12 animate-fade-up">
           <p class="text-terracota-300 font-medium text-sm uppercase tracking-widest mb-3">Reservación</p>
           <h2 class="font-display text-4xl sm:text-5xl text-coffee-500 mb-4 flex items-center justify-center gap-3">
-            <app-icon-sleigh class="w-10 h-10 sm:w-12 sm:h-12 animate-float" aria-hidden="true" />
+            <app-icon-sleigh class="w-14 h-10 sm:w-16 sm:h-12 animate-float" aria-hidden="true" />
             Agenda tu cita
           </h2>
           <div class="flex justify-center mb-4">
@@ -48,10 +48,33 @@ interface DayCell {
 
         @if (confirmed()) {
           <div class="max-w-md mx-auto bg-cream-50 rounded-3xl shadow-xl p-8 text-center animate-scale-in">
-            <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
-              <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            <div class="relative w-32 h-40 mx-auto mb-6" aria-hidden="true">
+              <svg viewBox="0 0 96 128" class="w-full h-full">
+                <rect x="42" y="112" width="12" height="14" rx="1" fill="var(--color-coffee-400)" />
+                <polygon points="48,4 24,40 72,40" fill="var(--color-pine-400)" />
+                <polygon points="48,26 16,74 80,74" fill="var(--color-pine-500)" />
+                <polygon points="48,54 8,112 88,112" fill="var(--color-pine-600)" />
+                <circle cx="48" cy="14" r="3" fill="#d4a017" />
+                <circle cx="40" cy="36" r="2.5" fill="#c0392b" />
+                <circle cx="58" cy="36" r="2.5" fill="#d4a017" />
+                <circle cx="30" cy="58" r="2.5" fill="#d4a017" />
+                <circle cx="48" cy="56" r="2.5" fill="#2e6da4" />
+                <circle cx="66" cy="58" r="2.5" fill="#c0392b" />
+                <circle cx="22" cy="84" r="2.5" fill="#2e6da4" />
+                <circle cx="42" cy="82" r="2.5" fill="#c0392b" />
+                <circle cx="62" cy="84" r="2.5" fill="#d4a017" />
+                <circle cx="78" cy="102" r="2.5" fill="#d4a017" />
+                <circle cx="30" cy="104" r="2.5" fill="#c0392b" />
+                <circle cx="50" cy="100" r="2.5" fill="#d4a017" />
+                <path d="M20 48 Q48 62 76 48" stroke="#ffd966" stroke-width="1.2" fill="none" stroke-dasharray="3 3" />
+                <path d="M12 92 Q48 110 84 92" stroke="#ffd966" stroke-width="1.2" fill="none" stroke-dasharray="3 3" />
+                <polygon points="48,120 45,124 51,124" fill="#d4a017" />
               </svg>
+              @for (light of treeLights; track $index) {
+                <span class="absolute w-2 h-2 rounded-full animate-ping"
+                      [style.left]="light.x" [style.top]="light.y"
+                      [style.background-color]="light.color" [style.animation-delay]="light.delay"></span>
+              }
             </div>
             <h3 class="font-display text-2xl text-coffee-500 mb-3">&iexcl;Cita confirmada!</h3>
             <p class="text-coffee-300 mb-6">
@@ -243,15 +266,6 @@ interface DayCell {
                   class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 text-coffee-500
                          focus:outline-none focus:border-terracota-300 transition-colors text-sm"
                 />
-                <input
-                  type="email"
-                  [ngModel]="formEmail()"
-                  (ngModelChange)="formEmail.set($event)"
-                  name="email"
-                  placeholder="Correo (opcional)"
-                  class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 text-coffee-500
-                         focus:outline-none focus:border-terracota-300 transition-colors text-sm"
-                />
 
                 @if (selectedService() && selectedDate() && selectedTime()) {
                   <div class="bg-cream-100 rounded-xl p-4 mt-4 animate-fade-in">
@@ -309,6 +323,15 @@ export class Booking {
   formName = signal('');
   formPhone = signal('');
   formEmail = signal('');
+
+  treeLights = [
+    { x: '18%', y: '30%', color: '#c0392b', delay: '0s' },
+    { x: '48%', y: '22%', color: '#d4a017', delay: '0.3s' },
+    { x: '72%', y: '34%', color: '#2e6da4', delay: '0.6s' },
+    { x: '28%', y: '56%', color: '#d4a017', delay: '0.9s' },
+    { x: '62%', y: '58%', color: '#c0392b', delay: '1.2s' },
+    { x: '44%', y: '70%', color: '#2e6da4', delay: '1.5s' },
+  ];
 
   timeSlots = timeSlots;
   months = months;
