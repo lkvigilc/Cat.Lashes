@@ -1,7 +1,9 @@
 import { Component } from '@angular/core';
+import { HolidayBand } from './holiday.component';
 
 @Component({
   selector: 'app-about',
+  imports: [HolidayBand],
   template: `
     <section id="nosotros" class="py-24 bg-cream-50 overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -29,9 +31,12 @@ import { Component } from '@angular/core';
 
           <div class="animate-fade-up" style="animation-delay: 0.15s">
             <p class="text-terracota-300 font-medium text-sm uppercase tracking-widest mb-3">Sobre Cat Lashes</p>
-            <h2 class="font-display text-4xl sm:text-5xl text-coffee-500 mb-6 leading-tight">
+            <h2 class="font-display text-4xl sm:text-5xl text-coffee-500 mb-4 leading-tight">
               Arte y técnica<br />en cada mirada
             </h2>
+            <div class="mb-8">
+              <app-holiday-band />
+            </div>
             <p class="text-coffee-300 leading-relaxed mb-6 text-lg">
               En Cat Lashes nos especializamos en realzar tu belleza natural.
               Cada cita es una experiencia personalizada donde cuidamos cada detalle

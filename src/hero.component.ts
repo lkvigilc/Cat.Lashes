@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { Logo } from './logo.component';
+import { IconSnowflake, IconPine } from './holiday.component';
 
 @Component({
   selector: 'app-hero',
-  imports: [Logo],
+  imports: [Logo, IconSnowflake, IconPine],
   template: `
     <section id="inicio" class="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16">
       <div class="absolute inset-0">
@@ -26,6 +27,12 @@ import { Logo } from './logo.component';
           <p class="inline-block px-4 py-1.5 rounded-full bg-terracota-100/30 text-terracota-300 text-sm font-medium mb-6">
             Estudio de pestañas profesional
           </p>
+
+          <div class="flex items-center gap-3 mb-4" aria-hidden="true">
+            <app-icon-pine class="w-8 h-8 animate-float" />
+            <app-icon-snowflake class="w-5 h-5 animate-float" style="animation-delay: 0.6s" />
+            <app-icon-pine class="w-6 h-6 animate-float" style="animation-delay: 1.2s" />
+          </div>
 
           <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-tight text-coffee-500 mb-6">
             Tu mirada,<br />

@@ -18,6 +18,9 @@
 - Fondos claros en tono crema con matiz verde
 - Verdes oscuros aplicados en botones, detalles y barra de desplazamiento
 - Tonos café mantenidos en texto para legibilidad
+- Iconos navideños dibujados a mano (SVG, sin emojis): pinos, copos de nieve, caramelos/bastones, regalos, muñecos de nieve, cascanueces — coloreados con la paleta del sitio
+- Banda decorativa navideña con iconos en secciones principales (técnicas/precios, sobre, agendado)
+- Hero con pinos y copos flotantes con animación suave
 - Sistema de categorías que asigna tipo de servicio según palabras clave (ej. contiene "laminado" → categoría `laminado`)
 - Servicios se muestran en dos lugares: sección de servicios y lista para agendar cita
 
@@ -28,8 +31,10 @@
 - Paleta global centralizada para mantener consistencia visual
 - Al agregar un servicio nuevo, debe aparecer tanto en la sección de servicios como en el formulario de agendado
 - Precios actuales de cejas: "Laminado de ceja" $250, "Laminado de ceja + depilación" $300
+- Decoración navideña usa iconos SVG dibujados a mano en lugar de emojis para mantener coherencia visual con la paleta
 
 ## Open questions & assumptions
 
-- No se puede verificar visualmente la apariencia en navegador; los tonos exactos pueden variar según pantalla
+- No se puede verificar visualmente la apariencia en navegador; los tonos y posiciones exactos pueden variar
 - Se asume que el sistema de categorías cubre todos los servicios existentes sin necesidad de configuración manual
+- Tamaños y posiciones de la decoración navideña pueden requerir ajustes según pantalla

@@ -2,6 +2,7 @@ import { Component, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { supabase, Appointment } from './supabase';
+import { HolidayBand } from './holiday.component';
 import {
   allServices,
   extensionServices,
@@ -26,13 +27,16 @@ interface DayCell {
 
 @Component({
   selector: 'app-booking',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, HolidayBand],
   template: `
     <section id="agendar" class="py-24 bg-gradient-to-b from-cream-50 to-cream-100">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12 animate-fade-up">
           <p class="text-terracota-300 font-medium text-sm uppercase tracking-widest mb-3">Reservación</p>
           <h2 class="font-display text-4xl sm:text-5xl text-coffee-500 mb-4">Agenda tu cita</h2>
+          <div class="flex justify-center mb-4">
+            <app-holiday-band />
+          </div>
           <p class="text-coffee-300 max-w-2xl mx-auto">
             Lun a Dom, 10:00 &ndash; 16:00 &middot; Cada cita dura 2 horas
           </p>

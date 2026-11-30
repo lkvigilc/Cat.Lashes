@@ -5,15 +5,20 @@ import {
   lashLiftingServices,
   browServices,
 } from './services.data';
+import { HolidayBand } from './holiday.component';
 
 @Component({
   selector: 'app-services',
+  imports: [HolidayBand],
   template: `
     <section id="servicios" class="py-24 bg-cream-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16 animate-fade-up">
           <p class="text-terracota-300 font-medium text-sm uppercase tracking-widest mb-3">Nuestros servicios</p>
           <h2 class="font-display text-4xl sm:text-5xl text-coffee-500 mb-4">Técnicas y precios</h2>
+          <div class="flex justify-center mb-4">
+            <app-holiday-band />
+          </div>
           <p class="text-coffee-300 max-w-2xl mx-auto">
             Cada servicio está pensado para realzar tu mirada. Precios en pesos mexicanos (MXN).
           </p>
