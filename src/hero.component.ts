@@ -1,30 +1,12 @@
 import { Component } from '@angular/core';
 import { Logo } from './logo.component';
-import { IconSnowflake, IconPine } from './holiday.component';
-import { IconSnowman } from './holiday.component';
+import { ChristmasCountdown } from './holiday.extra';
 
 @Component({
   selector: 'app-hero',
-  imports: [Logo, IconSnowflake, IconPine, IconSnowman],
+  imports: [Logo, ChristmasCountdown],
   template: `
     <section id="inicio" class="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16">
-      <div class="absolute top-0 left-0 right-0 z-20 pointer-events-none" aria-hidden="true">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end justify-between gap-2">
-          <div class="flex items-end gap-3 sm:gap-5 -mt-2">
-            <app-icon-pine class="w-10 h-10 sm:w-14 sm:h-14 animate-float" />
-            <app-icon-snowflake class="w-6 h-6 sm:w-8 sm:h-8 animate-float" style="animation-delay: 0.4s" />
-            <app-icon-snowman class="w-9 h-9 sm:w-12 sm:h-12 animate-float" style="animation-delay: 0.9s" />
-            <app-icon-pine class="w-7 h-7 sm:w-10 sm:h-10 animate-float" style="animation-delay: 1.4s" />
-          </div>
-          <div class="flex items-end gap-3 sm:gap-5 -mt-2">
-            <app-icon-snowflake class="w-6 h-6 sm:w-8 sm:h-8 animate-float" style="animation-delay: 1.1s" />
-            <app-icon-snowman class="w-8 h-8 sm:w-11 sm:h-11 animate-float" style="animation-delay: 0.2s" />
-            <app-icon-pine class="w-11 h-11 sm:w-16 sm:h-16 animate-float" style="animation-delay: 0.7s" />
-            <app-icon-snowflake class="w-5 h-5 sm:w-7 sm:h-7 animate-float" style="animation-delay: 1.6s" />
-            <app-icon-pine class="w-8 h-8 sm:w-12 sm:h-12 animate-float" style="animation-delay: 1.9s" />
-          </div>
-        </div>
-      </div>
       <div class="absolute inset-0">
         <img
           src="https://images.pexels.com/photos/36930354/pexels-photo-36930354.jpeg?auto=compress&cs=tinysrgb&w=1600"
@@ -47,9 +29,15 @@ import { IconSnowman } from './holiday.component';
           </p>
 
           <div class="flex items-center gap-3 mb-4" aria-hidden="true">
-            <app-icon-pine class="w-8 h-8 animate-float" />
-            <app-icon-snowflake class="w-5 h-5 animate-float" style="animation-delay: 0.6s" />
-            <app-icon-pine class="w-6 h-6 animate-float" style="animation-delay: 1.2s" />
+            <span class="w-8 h-8 rounded-full bg-pine-100/60 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="var(--color-pine-400)"><polygon points="12,3 4,19 20,19" /></svg>
+            </span>
+            <span class="w-5 h-5 rounded-full bg-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="var(--color-pine-300)" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 7l16 10M20 7L4 17" /></svg>
+            </span>
+            <span class="w-6 h-6 rounded-full bg-pine-100/60 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="var(--color-pine-500)"><polygon points="12,3 4,19 20,19" /></svg>
+            </span>
           </div>
 
           <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-tight text-coffee-500 mb-6">
@@ -57,6 +45,9 @@ import { IconSnowman } from './holiday.component';
             <span class="italic text-terracota-300">elevada</span>
           </h1>
 
+          <div class="mb-8 max-w-md">
+            <app-christmas-countdown [large]="true" />
+          </div>
           <p class="text-lg sm:text-xl text-coffee-300 leading-relaxed mb-8 max-w-xl">
             Extensiones de pestañas, lash lifting y laminado de ceja con
             técnicas especializadas y resultados que enamoran.

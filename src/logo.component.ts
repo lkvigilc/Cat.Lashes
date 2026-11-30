@@ -1,15 +1,20 @@
 import { Component, Input } from '@angular/core';
+import { IconWreath } from './holiday.component';
 
 @Component({
   selector: 'app-logo',
+  imports: [IconWreath],
   template: `
-    <img
-      src="assets/logo_cat_lashes.jpeg"
-      alt="Cat Lashes"
-      [attr.width]="size"
-      [attr.height]="size"
-      class="inline-block rounded-full object-cover"
-    />
+    <span class="relative inline-block">
+      <img
+        src="assets/logo_cat_lashes.jpeg"
+        alt="Cat Lashes"
+        [attr.width]="size"
+        [attr.height]="size"
+        class="inline-block rounded-full object-cover"
+      />
+      <app-icon-wreath class="absolute -bottom-1 -right-2 w-[55%] h-[55%] drop-shadow" aria-hidden="true" />
+    </span>
   `,
 })
 export class Logo {
