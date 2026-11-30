@@ -6,11 +6,14 @@ import { Services } from './services.component';
 import { About } from './about.component';
 import { Booking } from './booking.component';
 import { Footer } from './footer.component';
+import { SnowFall, LightString } from './snow.component';
 
 @Component({
   selector: 'app-root',
-  imports: [Navbar, Hero, Services, About, Booking, Footer],
+  imports: [Navbar, Hero, Services, About, Booking, Footer, SnowFall, LightString],
   template: `
+    <app-light-string />
+    <app-snow-fall />
     <app-navbar />
     <main>
       <app-hero />

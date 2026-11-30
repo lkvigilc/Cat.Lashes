@@ -75,6 +75,60 @@
     50% { transform: translateY(-8px); }
   }
   .animate-float { animation: float 4s ease-in-out infinite; }
+
+  @keyframes snowfall {
+    0% { transform: translateY(-5vh) translateX(0); opacity: 0; }
+    10% { opacity: var(--snow-opacity, 0.8); }
+    50% { transform: translateY(50vh) translateX(var(--snow-drift, 12px)); }
+    90% { opacity: var(--snow-opacity, 0.8); }
+    100% { transform: translateY(105vh) translateX(calc(var(--snow-drift, 12px) * -1)); opacity: 0; }
+  }
+  .snowflake {
+    position: absolute;
+    top: -5vh;
+    border-radius: 9999px;
+    background: white;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+    animation: snowfall linear infinite;
+    pointer-events: none;
+  }
+  .snow-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 40;
+  }
+
+  @keyframes lightBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .light-string {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 2vw;
+    pointer-events: none;
+  }
+  .light-string .bulb {
+    width: 10px;
+    height: 14px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: lightBlink 1.6s ease-in-out infinite;
+  }
+  .light-string .wire {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--color-pine-700);
+  }
 }
 
 ::-webkit-scrollbar { width: 8px; }
