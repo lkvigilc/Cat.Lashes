@@ -13,7 +13,7 @@ import { IconWreath } from './holiday.component';
         [attr.height]="size"
         class="inline-block rounded-full object-cover"
       />
-      <app-icon-wreath class="absolute -bottom-1 -right-2 w-[55%] h-[55%] drop-shadow" aria-hidden="true" />
+      <app-icon-wreath class="absolute -bottom-1 -right-2 w-[70%] h-[70%] drop-shadow-md" aria-hidden="true" />
     </span>
   `,
 })

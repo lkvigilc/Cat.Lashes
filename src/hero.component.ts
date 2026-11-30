@@ -27,23 +27,8 @@ import { Logo } from './logo.component';
             Estudio de pestañas profesional
           </p>
 
-          <div class="flex items-center gap-3 mb-4" aria-hidden="true">
-            <span class="w-8 h-8 rounded-full bg-pine-100/60 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="var(--color-pine-400)"><polygon points="12,3 4,19 20,19" /></svg>
-            </span>
-            <span class="w-5 h-5 rounded-full bg-cream-100 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="var(--color-pine-300)" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 7l16 10M20 7L4 17" /></svg>
-            </span>
-            <span class="w-6 h-6 rounded-full bg-pine-100/60 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="var(--color-pine-500)"><polygon points="12,3 4,19 20,19" /></svg>
-            </span>
-          </div>
-
-          <h1 class="font-display text-3xl sm:text-4xl leading-snug text-pine-600 mb-6">
-            Contador regresivo a Navidad:
-            <span class="block mt-2 italic text-terracota-300">
-              "Faltan {{ daysLeft() }} d&iacute;a{{ daysLeft() !== 1 ? 's' : '' }} para Navidad &mdash; reg&aacute;late una mirada hermosa"
-            </span>
+          <h1 class="font-display text-3xl sm:text-4xl leading-snug text-pine-600 mb-6 italic text-terracota-300">
+            "Faltan {{ daysLeft() }} d&iacute;a{{ daysLeft() !== 1 ? 's' : '' }} para Navidad &mdash; reg&aacute;late una mirada hermosa"
           </h1>
           <p class="text-lg sm:text-xl text-coffee-300 leading-relaxed mb-8 max-w-xl">
             Extensiones de pestañas, lash lifting y laminado de ceja con
