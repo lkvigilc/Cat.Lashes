@@ -1,12 +1,30 @@
 import { Component } from '@angular/core';
 import { Logo } from './logo.component';
 import { IconSnowflake, IconPine } from './holiday.component';
+import { IconSnowman } from './holiday.component';
 
 @Component({
   selector: 'app-hero',
-  imports: [Logo, IconSnowflake, IconPine],
+  imports: [Logo, IconSnowflake, IconPine, IconSnowman],
   template: `
     <section id="inicio" class="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16">
+      <div class="absolute top-0 left-0 right-0 z-20 pointer-events-none" aria-hidden="true">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end justify-between gap-2">
+          <div class="flex items-end gap-3 sm:gap-5 -mt-2">
+            <app-icon-pine class="w-10 h-10 sm:w-14 sm:h-14 animate-float" />
+            <app-icon-snowflake class="w-6 h-6 sm:w-8 sm:h-8 animate-float" style="animation-delay: 0.4s" />
+            <app-icon-snowman class="w-9 h-9 sm:w-12 sm:h-12 animate-float" style="animation-delay: 0.9s" />
+            <app-icon-pine class="w-7 h-7 sm:w-10 sm:h-10 animate-float" style="animation-delay: 1.4s" />
+          </div>
+          <div class="flex items-end gap-3 sm:gap-5 -mt-2">
+            <app-icon-snowflake class="w-6 h-6 sm:w-8 sm:h-8 animate-float" style="animation-delay: 1.1s" />
+            <app-icon-snowman class="w-8 h-8 sm:w-11 sm:h-11 animate-float" style="animation-delay: 0.2s" />
+            <app-icon-pine class="w-11 h-11 sm:w-16 sm:h-16 animate-float" style="animation-delay: 0.7s" />
+            <app-icon-snowflake class="w-5 h-5 sm:w-7 sm:h-7 animate-float" style="animation-delay: 1.6s" />
+            <app-icon-pine class="w-8 h-8 sm:w-12 sm:h-12 animate-float" style="animation-delay: 1.9s" />
+          </div>
+        </div>
+      </div>
       <div class="absolute inset-0">
         <img
           src="https://images.pexels.com/photos/36930354/pexels-photo-36930354.jpeg?auto=compress&cs=tinysrgb&w=1600"

@@ -115,3 +115,38 @@ export class IconSnowflake {}
   `,
 })
 export class HolidayBand {}
+
+@Component({
+  selector: 'app-icon-wreath',
+  template: `
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="var(--color-pine-500)" stroke-width="3" />
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="var(--color-pine-400)" stroke-width="3"
+              stroke-dasharray="4 5" stroke-linecap="round" />
+      <circle cx="9" cy="6.5" r="1" fill="var(--color-terracota-300)" />
+      <circle cx="15.5" cy="7.5" r="1" fill="var(--color-terracota-300)" />
+      <circle cx="5.5" cy="13" r="1" fill="var(--color-terracota-300)" />
+      <path d="M10 19.5l2-3 2 3-2 2z" fill="var(--color-terracota-300)" />
+      <circle cx="12" cy="18.8" r="0.9" fill="var(--color-cream-100)" stroke="var(--color-terracota-400)" stroke-width="0.4" />
+    </svg>
+  `,
+})
+export class IconWreath {}
+
+@Component({
+  selector: 'app-icon-sleigh',
+  template: `
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M2 18c0 2 1.5 3.5 3.5 3.5h11c2 0 3.5-1.5 3.5-3.5" stroke="var(--color-coffee-400)"
+            stroke-width="1.8" fill="none" stroke-linecap="round" />
+      <path d="M4 18h13" stroke="var(--color-coffee-400)" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M17 18V8l5-3v8c0 2.5-2 4-5 4z" fill="var(--color-terracota-300)" />
+      <path d="M17 10.5h4.6M17 13h4.4" stroke="var(--color-terracota-400)" stroke-width="1" />
+      <rect x="4" y="13.5" width="3" height="3" rx="0.5" fill="var(--color-pine-400)" />
+      <rect x="8" y="14.5" width="3" height="3" rx="0.5" fill="var(--color-terracota-300)" />
+      <rect x="12" y="13.5" width="3" height="3" rx="0.5" fill="var(--color-pine-400)" />
+      <path d="M5.5 13.5v-1.2M9.5 14.5v-1.2M13.5 13.5v-1.2" stroke="var(--color-cream-100)" stroke-width="0.9" />
+    </svg>
+  `,
+})
+export class IconSleigh {}

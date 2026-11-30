@@ -7,12 +7,14 @@ import { About } from './about.component';
 import { Booking } from './booking.component';
 import { Footer } from './footer.component';
 import { SnowFall, LightString } from './snow.component';
+import { ChristmasCountdown, WreathBadge } from './holiday.extra';
 
 @Component({
   selector: 'app-root',
-  imports: [Navbar, Hero, Services, About, Booking, Footer, SnowFall, LightString],
+  imports: [Navbar, Hero, Services, About, Booking, Footer, SnowFall, LightString, ChristmasCountdown, WreathBadge],
   template: `
     <app-light-string />
+    <app-christmas-countdown />
     <app-snow-fall />
     <app-navbar />
     <main>
@@ -22,6 +24,7 @@ import { SnowFall, LightString } from './snow.component';
       <app-booking />
     </main>
     <app-footer />
+    <app-wreath-badge />
   `,
 })
 export class App {}

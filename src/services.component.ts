@@ -5,11 +5,11 @@ import {
   lashLiftingServices,
   browServices,
 } from './services.data';
-import { HolidayBand } from './holiday.component';
+import { HolidayBand, IconSnowflake, IconPine, IconSnowman } from './holiday.component';
 
 @Component({
   selector: 'app-services',
-  imports: [HolidayBand],
+  imports: [HolidayBand, IconSnowflake, IconPine],
   template: `
     <section id="servicios" class="py-24 bg-cream-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -42,7 +42,7 @@ import { HolidayBand } from './holiday.component';
           <div class="grid grid-cols-2 gap-4 animate-fade-in">
             @for (s of extensionServices; track s.name) {
               <div (click)="expandedService.set(expandedService() === s.name ? null : s.name)"
-                   class="bg-cream-50 rounded-2xl p-4 border border-cream-200 hover:border-terracota-200
+                   class="relative overflow-hidden bg-cream-50 rounded-2xl p-4 border border-cream-200 hover:border-terracota-200
                           hover:shadow-lg transition-all hover:-translate-y-1 group cursor-pointer
                           flex flex-col sm:flex-row items-center gap-6">
                 @if (s.image) {
@@ -63,6 +63,8 @@ import { HolidayBand } from './holiday.component';
                     }
                   </div>
                 }
+                <app-icon-snowflake class="absolute -top-2 -right-2 w-10 h-10 opacity-20 pointer-events-none" />
+                <app-icon-pine class="absolute -bottom-3 -left-3 w-12 h-12 opacity-15 pointer-events-none rotate-45" />
                 <div class="flex-1 w-full min-w-0 p-2">
                   <h3 class="font-display text-xl text-coffee-500 mb-3 leading-snug">{{ s.name }}</h3>
                   <div class="flex items-end justify-between">
