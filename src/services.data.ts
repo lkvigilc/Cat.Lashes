@@ -32,7 +32,8 @@ export const lashLiftingServices: ServiceItem[] = [
 ];
 
 export const browServices: ServiceItem[] = [
-  { name: 'Laminado de ceja', price: 200 },
+  { name: 'Laminado de ceja', price: 250 },
+  { name: 'Laminado de ceja + depilación', price: 300 },
 ];
 
 export const retoqueServices: ServiceItem[] = [...extensionServices, ...brownExtensionServices]

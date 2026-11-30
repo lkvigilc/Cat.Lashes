@@ -5,13 +5,23 @@
   --font-display: "Playfair Display", serif;
   --font-sans: "Inter", sans-serif;
 
-  --color-cream-50: #fdfcfa;
-  --color-cream-100: #f8f5f0;
-  --color-cream-200: #efe8dd;
+  --color-cream-50: #faf9f4;
+  --color-cream-100: #f0f2e8;
+  --color-cream-200: #e0e5d6;
 
-  --color-beige-100: #e8dcc9;
-  --color-beige-200: #d9c8ae;
-  --color-beige-300: #c9b893;
+  --color-beige-100: #e4ebe0;
+  --color-beige-200: #cddac6;
+  --color-beige-300: #a8bc9e;
+
+  --color-pine-100: #d7e2d2;
+  --color-pine-200: #a8bf9f;
+  --color-pine-300: #6f9268;
+  --color-pine-400: #4a7047;
+  --color-pine-500: #33552f;
+  --color-pine-600: #274224;
+  --color-pine-700: #1d331b;
+  --color-pine-800: #152614;
+  --color-pine-900: #0f1c0e;
 
   --color-coffee-100: #c9b1a0;
   --color-coffee-200: #a08068;
@@ -19,10 +29,10 @@
   --color-coffee-400: #5c4030;
   --color-coffee-500: #432f22;
 
-  --color-terracota-100: #d49e8a;
-  --color-terracota-200: #c68068;
-  --color-terracota-300: #b0624a;
-  --color-terracota-400: #984f38;
+  --color-terracota-100: #d69a90;
+  --color-terracota-200: #a8453c;
+  --color-terracota-300: #8b2f28;
+  --color-terracota-400: #6e211c;
 
   --color-ink: #1a1410;
 }
@@ -69,5 +79,5 @@
 
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--color-cream-100); }
-::-webkit-scrollbar-thumb { background: var(--color-coffee-200); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-coffee-300); }
+::-webkit-scrollbar-thumb { background: var(--color-pine-300); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-pine-400); }
